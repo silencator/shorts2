@@ -4,3 +4,4 @@ logs/
 stills/
 audio/*.wav
 audio/sfx/
+audio/src/

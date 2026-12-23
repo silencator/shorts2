@@ -1,0 +1,12 @@
+<!doctype html><style>@font-face{font-family:Montserrat;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}body{margin:0;background:#58707a}canvas{display:block}</style><canvas id=c></canvas><script type=module>
+import * as C from './cast.js';
+window.total=1; window.__cuts=[]; await document.fonts.load('900 40px Montserrat'); const q=new URLSearchParams(location.search);
+window.draw=(set)=>{ const cv=document.getElementById('c'),g=cv.getContext('2d'); cv.width=2000;cv.height=1300;g.fillStyle='#58707a';g.fillRect(0,0,2000,1300);
+ const T=document.createElement('canvas'),put=(w,h,f,x,y,s)=>{T.width=w;T.height=h;f(T.getContext('2d'));g.drawImage(T,x,y,w*s,h*s)};
+ const B=(o,x,y,s=.27)=>put(C.BW,C.BH,c=>C.drawBenny(c,o),x,y,s);
+ if(set==0){ const L=[{face:'grin',arms:'wallet',prop:[null,'wallet'],hands:['relax','grip']},{face:'cry',arms:'cheeks',tears:2,armsF:true,hands:['open','open'],t:.3},{face:'kiss',arms:'kiss',armsF:true,both:true,prop:[null,'egg'],hands:['grip','grip']},{face:'scream',arms:'up',hands:['open','open'],legs:'wide'},{face:'shock',arms:'offer',both:true,prop:[null,'egg'],hands:['grip','grip'],legs:'knock',sweat:1},
+   {face:'smug',arms:'cash',prop:[null,'cash'],hands:['fist','grip'],shades:true},{face:'dead',arms:'limp'},{face:'happy',arms:'runA',legs:'run',t:.1,lean:.12,hands:['fist','fist']},{face:'tense',arms:'leash',hands:['fist','fist'],legs:'wide'},{face:'idea',arms:'wave',hands:['relax','point']}]; L.forEach((o,i)=>B(o,(i%5)*395,Math.floor(i/5)*650)); }
+ if(set==1){ put(C.RW,C.RH,c=>C.drawRita(c,{}),0,0,.6); put(C.RW,C.RH,c=>C.drawRita(c,{arms:'finger',talk:.8,t:1,hands:['fist','point']}),700,0,.5); put(C.RW,C.RH,c=>C.drawRita(c,{arms:'phone',prop:'phone',talk:.4,t:2,brow:1}),1300,0,.5); }
+ if(set==2){ put(C.MW,C.MH,c=>C.drawMoth(c,{flap:.95}),0,0,.7); put(C.MW,C.MH,c=>C.drawMoth(c,{sit:true,fat:1,bit:true,chew:true,t:.1,wide:1.1}),650,0,.7); put(C.MW,C.MH,c=>C.drawMoth(c,{sit:true,hat:true}),1300,0,.7);
+   put(C.GW,C.GH,c=>C.drawGuy(c,{}),0,560,.33); [0,1,2].forEach(k=>put(C.DW,C.DH,c=>C.drawDog(c,k,.1),430+k*330,650,.5)); put(1200,1900,c=>C.drawChicken(c),1450,560,.38); Object.keys(C.PROPS).forEach((p,i)=>put(400,400,c=>{c.translate(200,220);C.PROPS[p](c)},430+(i%5)*200,900+Math.floor(i/5)*190,.5)); } };
+window.__ready=true;</script>
