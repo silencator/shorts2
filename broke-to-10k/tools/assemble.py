@@ -1,9 +1,9 @@
 """Join the render chunks, drop in any re-rendered frames, encode the final MP4 with the mix.
-python3 tools/assemble.py   ->  out/day01-final.mp4   (1080x1920, 60 fps, 20 Mbps H.264, AAC 320k)
+python3 tools/assemble.py [out/dayNN-final.mp4 frames]   ->  out/day01-final.mp4   (1080x1920, 60 fps, 20 Mbps H.264, AAC 320k)
 Patch frames: out/patch/t<seconds>.png replaces the frame at round(t*60) (re-render only what changed)."""
-import os, glob, subprocess
+import os, sys, glob, subprocess
 os.chdir(os.path.join(os.path.dirname(__file__), '..'))
-W, H, FPS, TOTAL = 1080, 1920, 60, 4680
+W, H, FPS, TOTAL = 1080, 1920, 60, int(sys.argv[2]) if len(sys.argv) > 2 else 4680
 FB = W * H * 3
 chunks = [f'out/chunks/c{k}.mp4' for k in range(12)]
 assert all(os.path.exists(c) for c in chunks), 'chunks missing'
@@ -13,7 +13,7 @@ if os.path.exists('out/patch_frames.txt'):
     miss = [f for f in map(int, open('out/patch_frames.txt').read().split()) if f not in patch]
     assert not miss, f'{len(miss)} transition frames missing, e.g. {miss[:5]}'
 dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', 'out/chunks/list.txt', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-out = 'out/day01-final.mp4'
+out = sys.argv[1] if len(sys.argv) > 1 else 'out/day01-final.mp4'
 enc = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
     '-i', 'audio/mix.wav', '-map', '0:v', '-map', '1:a',
     '-c:v', 'libx264', '-preset', 'medium', '-b:v', '20M', '-maxrate', '20M', '-bufsize', '40M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', str(FPS),

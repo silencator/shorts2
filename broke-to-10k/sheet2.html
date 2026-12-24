@@ -1,0 +1,12 @@
+<!doctype html><style>@font-face{font-family:Montserrat;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}body{margin:0;background:#58707a}canvas{display:block}</style><canvas id=c></canvas><script type=module>
+import * as C from './cast.js'; import * as D from './cast2.js';
+await document.fonts.load('900 40px Montserrat');
+const cv=document.getElementById('c'),g=cv.getContext('2d');cv.width=2000;cv.height=2000;g.fillStyle='#58707a';g.fillRect(0,0,2000,2000);
+const put=(w,h,f,x,y,s)=>{const T=document.createElement('canvas');T.width=w;T.height=h;f(T.getContext('2d'));g.drawImage(T,x,y,w*s,h*s)};
+const B=(o,x,y,s=.24)=>put(1500,2800,c=>C.drawBenny(c,{suit:true,up:400,...o}),x,y,s);
+[{face:'worry',arms:'eggup',hands:['fist','grip'],prop:[null,'egg'],talk:.6},{face:'scream',arms:'leashup',hands:['fist','grip'],legs:'run',lean:.2,t:.1,prop:[null,'egg']},{face:'proud',arms:'hips',hands:['fist','fist']},{face:'smug',shades:true,arms:'cash',prop:[null,'cash'],hands:['fist','grip'],oneShoe:true},{face:'gulp',arms:'offer',both:true,sweat:1,legs:'knock'}].forEach((o,i)=>B(o,i*395,0));
+[0,1,2].forEach(k=>['happy','stare','mad'].forEach((m,j)=>put(D.FW,D.FH,c=>D.drawDogF(c,k,{t:.1,mood:m}),(k*3+j)*220,680,.31)));
+put(1300,2100,c=>D.drawLady(c,{}),0,960,.3);put(1300,2100,c=>D.drawBride(c,{}),390,960,.3);put(1300,2100,c=>D.drawPriest(c,{}),780,960,.3);
+put(700,800,c=>D.drawEgg(c,{k:.5,hands:true}),1180,960,.4);put(700,800,c=>D.drawEgg(c,{k:1,eye:1,hands:true}),1460,960,.4);put(700,800,c=>D.drawChick(c,{open:1}),1720,960,.4);
+put(2000,800,c=>D.drawGuests(c,{}),1180,1300,.4);put(1100,420,c=>D.drawTen(c,{}),0,1640,.4);put(900,800,c=>C.drawMoth(c,{sit:true,fat:1,shades:true}),1180,1640,.4);put(400,400,c=>{c.translate(200,200);C.PROPS.bouquet(c)},600,1640,.7);
+window.done=1;</script>

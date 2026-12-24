@@ -8,9 +8,9 @@
 <canvas id="stage" width="1080" height="1920"></canvas>
 <script type="module">
 // Open this page in a browser to scrub the film: ?t=2.5 shows one frame, ?play=1 plays it (preview quality).
-const film = await import('./film.js');
-window.__ready = true;
 const q = new URLSearchParams(location.search);
+const film = await import(q.get('day') === '1' ? './film.js' : './film_day02.js');
+window.__ready = true;
 if (!q.has('render')) {
   if (q.has('play')) { const t0 = performance.now(); const loop = () => { window.renderAt(((performance.now() - t0) / 1000) % window.total, 1); requestAnimationFrame(loop); }; loop(); }
   else window.renderAt(parseFloat(q.get('t') || '2'), parseInt(q.get('n') || '16'));
